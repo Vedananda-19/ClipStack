@@ -1,0 +1,51 @@
+@import "tailwindcss" source(".");
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-side: var(--side);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-mark: var(--mark);
+  --color-marked: var(--marked);
+  --color-danger: var(--danger);
+  --color-ok: var(--ok);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, "SF Pro Text", "Cantarell", "Noto Sans", sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", "SF Mono", Consolas, "DejaVu Sans Mono", monospace;
+  --animate-pop: pop 140ms cubic-bezier(0.2, 0.9, 0.3, 1);
+  --animate-fade: fade 120ms ease-out;
+  @keyframes pop { from { opacity: 0; transform: translateY(6px) scale(0.985); } }
+  @keyframes fade { from { opacity: 0; } }
+}
+
+:root {
+  color-scheme: light;
+  --canvas: #ffffff; --side: #eef0f2; --raised: #ffffff; --ink: #15181c; --soft: #59616b; --line: #dde1e5; --hover: #f3f5f6;
+  --mark: #ffd60a; --marked: #fff3b3; --danger: #b3261e; --ok: #1d7a46;
+  --t-comment: #6a737d; --t-string: #1d6f42; --t-number: #9a4a00; --t-keyword: #7a2ea0; --t-key: #0b5cad;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #1a1d21; --side: #121417; --raised: #23272c; --ink: #eceef0; --soft: #9aa3ad; --line: #2e3339; --hover: #22262b;
+  --mark: #ffd60a; --marked: #3d3710; --danger: #ff8a80; --ok: #6fd49a;
+  --t-comment: #8b949e; --t-string: #8fd6a4; --t-number: #f0b072; --t-keyword: #d3a4f0; --t-key: #84b9f5;
+}
+
+html, body, #root { height: 100%; }
+body { background: var(--canvas); color: var(--ink); font-family: var(--font-sans); font-size: 13px; line-height: 1.45; overflow: hidden; user-select: none; cursor: default; }
+button:not(:disabled), select { cursor: default; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+input:focus-visible, textarea:focus-visible { outline-offset: -1px; }
+.selectable { user-select: text; cursor: text; }
+.checker { background: repeating-conic-gradient(var(--hover) 0 25%, var(--line) 0 50%) 0 0 / 16px 16px; }
+::selection { background: var(--mark); color: #15181c; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--line); border: 2px solid transparent; background-clip: padding-box; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background-color: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
